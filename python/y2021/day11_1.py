@@ -1,4 +1,4 @@
-class Octopus():
+class Octopus:
     def __init__(self, energy):
         self.energy = energy
         self.total_flashes = 0
@@ -40,24 +40,45 @@ def contains_unprocessed_flashes(grid):
 def increase_neighbors(grid, x, y):
     if x == 0:
         if y == 0:
-            neighbors = [(x+1, y), (x, y+1), (x+1, y+1)]
+            neighbors = [(x + 1, y), (x, y + 1), (x + 1, y + 1)]
         elif y == len(grid) - 1:
-            neighbors = [(x+1, y-1), (x, y-1), (x+1, y)]
+            neighbors = [(x + 1, y - 1), (x, y - 1), (x + 1, y)]
         else:
-            neighbors = [(x, y-1), (x, y+1), (x+1, y-1), (x+1, y), (x+1, y+1)]
+            neighbors = [
+                (x, y - 1),
+                (x, y + 1),
+                (x + 1, y - 1),
+                (x + 1, y),
+                (x + 1, y + 1),
+            ]
     elif x == len(grid[0]) - 1:
         if y == 0:
-            neighbors = [(x-1, y), (x, y+1), (x-1, y+1)]
+            neighbors = [(x - 1, y), (x, y + 1), (x - 1, y + 1)]
         elif y == len(grid) - 1:
-            neighbors = [(x-1, y-1), (x, y-1), (x-1, y)]
+            neighbors = [(x - 1, y - 1), (x, y - 1), (x - 1, y)]
         else:
-            neighbors = [(x, y-1), (x, y+1), (x-1, y-1), (x-1, y), (x-1, y+1)]
+            neighbors = [
+                (x, y - 1),
+                (x, y + 1),
+                (x - 1, y - 1),
+                (x - 1, y),
+                (x - 1, y + 1),
+            ]
     elif y == 0:
-        neighbors = [(x-1, y), (x+1, y), (x-1, y+1), (x, y+1), (x+1, y+1)]
+        neighbors = [(x - 1, y), (x + 1, y), (x - 1, y + 1), (x, y + 1), (x + 1, y + 1)]
     elif y == len(grid) - 1:
-        neighbors = [(x-1, y), (x+1, y), (x-1, y-1), (x, y-1), (x+1, y-1)]
+        neighbors = [(x - 1, y), (x + 1, y), (x - 1, y - 1), (x, y - 1), (x + 1, y - 1)]
     else:
-        neighbors = [(x-1, y-1), (x-1, y), (x-1, y+1), (x, y-1), (x, y+1), (x+1, y-1), (x+1, y), (x+1, y+1)]
+        neighbors = [
+            (x - 1, y - 1),
+            (x - 1, y),
+            (x - 1, y + 1),
+            (x, y - 1),
+            (x, y + 1),
+            (x + 1, y - 1),
+            (x + 1, y),
+            (x + 1, y + 1),
+        ]
 
     for nx, ny in neighbors:
         octopus = grid[ny][nx]
@@ -75,14 +96,14 @@ def process_flashes(grid):
 
 def print_grid(grid):
     for line in grid:
-        print(''.join([str(o.energy) for o in line]))
+        print("".join([str(o.energy) for o in line]))
 
 
 def main(lines):
     grid = make_octopus_grid(lines)
 
     for i in range(100):
-        print(f'After step {i}')
+        print(f"After step {i}")
         print_grid(grid)
         print()
 
@@ -103,8 +124,8 @@ def main(lines):
     return total_flashes
 
 
-if __name__ == '__main__':
-    with open('../data/input11.txt') as f:
+if __name__ == "__main__":
+    with open("../data/input11.txt") as f:
         PUZZLE_INPUT = [line.strip() for line in f.readlines()]
 
     print(main(PUZZLE_INPUT))

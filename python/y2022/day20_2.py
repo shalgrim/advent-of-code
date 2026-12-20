@@ -28,8 +28,8 @@ def main(lines):
     return val1 + val2 + val3
 
 
-if __name__ == '__main__':
-    with open('../../data/2022/input20.txt') as f:
+if __name__ == "__main__":
+    with open("../../data/2022/input20.txt") as f:
         lines = [line.strip() for line in f.readlines()]
     answer = main(lines)
     print(answer)

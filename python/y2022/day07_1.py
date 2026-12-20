@@ -30,20 +30,20 @@ def main(lines):
 
 def build_dirs(lines):
     # assume line 0 is `cd /`
-    root = Directory('root', None)
+    root = Directory("root", None)
     all_dirs = [root]
     current_dir = root
     for i, line in enumerate(lines[1:]):
         print(i)
-        if line == '$ ls':
+        if line == "$ ls":
             continue
-        elif line.startswith('$ cd'):
+        elif line.startswith("$ cd"):
             next_dir = line.split()[2]
-            if next_dir == '..':
+            if next_dir == "..":
                 current_dir = current_dir.parent
             else:
                 current_dir = current_dir.directories[next_dir]
-        elif line.startswith('dir'):
+        elif line.startswith("dir"):
             dir_name = line.split()[1]
             new_dir = Directory(dir_name, current_dir)
             all_dirs.append(new_dir)
@@ -54,7 +54,7 @@ def build_dirs(lines):
     return all_dirs
 
 
-if __name__ == '__main__':  # 1315285 is correct
-    with open('../../data/2022/input07.txt') as f:
+if __name__ == "__main__":  # 1315285 is correct
+    with open("../../data/2022/input07.txt") as f:
         lines = [line.rstrip() for line in f.readlines()]
     print(main(lines))

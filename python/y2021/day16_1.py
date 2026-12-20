@@ -1,6 +1,6 @@
 def convert_literal(bin_string, cursor):
-    new_bin_string = ''
-    while bin_string[cursor] != '0':  # am I missing some weird advancement tho?
+    new_bin_string = ""
+    while bin_string[cursor] != "0":  # am I missing some weird advancement tho?
         new_bin_string += bin_string[cursor + 1 : cursor + 5]
         cursor += 5
     new_bin_string += bin_string[cursor + 1 : cursor + 5]
@@ -25,7 +25,7 @@ def convert(hex_string):
 
     # operator packet
     length_type_id = bin_string[6]
-    if length_type_id == '0':
+    if length_type_id == "0":
         length_length = 15
         num_bits = int(bin_string[7 : 7 + length_length], 2)
         smashed_subpackets = bin_string[7 + length_length : num_bits]
@@ -57,7 +57,7 @@ def calc_version_sum(hex_string):
             length_type_id = bin_string[cursor]
             cursor += 1
 
-            if length_type_id == '0':
+            if length_type_id == "0":
                 num_bits_of_contained_subpackets = int(
                     bin_string[cursor : cursor + 15], 2
                 )
@@ -74,18 +74,18 @@ def create_bin_string(hex_string):
     mod = len(bin_string) % 4
 
     if mod:
-        bin_string = '0' * (4 - mod) + bin_string
+        bin_string = "0" * (4 - mod) + bin_string
 
     for c in hex_string:  # mod solution doesn't account for leading zeroes
-        if c != '0':
+        if c != "0":
             break
-        bin_string = '0000' + bin_string
+        bin_string = "0000" + bin_string
 
     return bin_string
 
 
-if __name__ == '__main__':
-    with open('../data/input16.txt') as f:
+if __name__ == "__main__":
+    with open("../data/input16.txt") as f:
         number = f.read().strip()
 
     print(calc_version_sum(number))

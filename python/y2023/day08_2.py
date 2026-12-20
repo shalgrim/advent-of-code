@@ -15,7 +15,9 @@ def main(lines):
 
         while current_state[-1] != "Z":
             instruction = instructions[instruction_index]
-            current_state = map[current_state][0] if instruction == "L" else map[current_state][1]
+            current_state = (
+                map[current_state][0] if instruction == "L" else map[current_state][1]
+            )
             num_moves += 1
             instruction_index = (instruction_index + 1) % len(instructions)
 

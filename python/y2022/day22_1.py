@@ -14,7 +14,7 @@ def parse_input(lines):
         if not line:
             break
         for x, c in enumerate(line):
-            if c in ['.', '#']:
+            if c in [".", "#"]:
                 map[(x, y)] = c
 
     raw_instructions = lines[-1].strip()
@@ -31,7 +31,7 @@ def parse_input(lines):
 
 
 def get_start_location(map):
-    leftmost_open_x = min(x for (x, y), tile in map.items() if y == 0 and tile == '.')
+    leftmost_open_x = min(x for (x, y), tile in map.items() if y == 0 and tile == ".")
     return leftmost_open_x, 0
 
 
@@ -61,14 +61,14 @@ def get_next_tile(map, location, direction):
             uppermost_y = min(k[1] for k in map.keys() if k[0] == location[0])
             return location[0], uppermost_y
     else:
-        raise ValueError(f'Unknown Direction {direction}')
+        raise ValueError(f"Unknown Direction {direction}")
 
 
 def move(map, location, direction, magnitude):
     current_loc = location
     for _ in range(magnitude):
         next_tile_location = get_next_tile(map, current_loc, direction)
-        if map[next_tile_location] == '#':
+        if map[next_tile_location] == "#":
             break
         current_loc = next_tile_location
 
@@ -76,9 +76,9 @@ def move(map, location, direction, magnitude):
 
 
 def get_new_direction(direction, turn):
-    if turn == 'R':
+    if turn == "R":
         inc_or_dec = 1
-    elif turn == 'L':
+    elif turn == "L":
         inc_or_dec = -1
     else:
         raise ValueError(f"Invalid turn {turn}")
@@ -113,7 +113,7 @@ def main(lines):
     return 1000 * final_row + 4 * final_column + final_facing
 
 
-if __name__ == '__main__':
-    with open('../../data/2022/input22.txt') as f:
+if __name__ == "__main__":
+    with open("../../data/2022/input22.txt") as f:
         lines = f.readlines()
     print(main(lines))

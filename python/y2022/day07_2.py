@@ -13,7 +13,7 @@ def main(lines):
     return min(d.size for d in dirs_i_could_delete)
 
 
-if __name__ == '__main__':
-    with open('../../data/2022/input07.txt') as f:
+if __name__ == "__main__":
+    with open("../../data/2022/input07.txt") as f:
         lines = [line.rstrip() for line in f.readlines()]
     print(main(lines))

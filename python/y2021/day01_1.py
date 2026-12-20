@@ -10,8 +10,8 @@ def main(depths):
     return increases
 
 
-if __name__ == '__main__':
-    with open('../data/input01.txt') as f:
+if __name__ == "__main__":
+    with open("../data/input01.txt") as f:
         depths = [int(line) for line in f.readlines()]
 
     print(main(depths))

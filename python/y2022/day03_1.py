@@ -1,9 +1,9 @@
 def priority(item):
     raw = ord(item)
     if raw < 97:
-        return raw - (ord('A') - 1) + 26
+        return raw - (ord("A") - 1) + 26
     else:
-        return raw - (ord('a') - 1)
+        return raw - (ord("a") - 1)
 
 
 def get_shared_item(items):
@@ -25,7 +25,7 @@ def main(lines):
     return answer
 
 
-if __name__ == '__main__':
-    with open('../../data/2022/input03.txt') as f:
+if __name__ == "__main__":
+    with open("../../data/2022/input03.txt") as f:
         lines = [line.strip() for line in f.readlines()]
     print(main(lines))

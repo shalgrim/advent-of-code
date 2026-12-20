@@ -38,8 +38,7 @@ class Node:
     paths: Set[str] = None
 
 
-def robot1_find_shortest_route(route):
-    ...
+def robot1_find_shortest_route(route): ...
 
 
 def get_neighbors(node, unvisited):

@@ -60,7 +60,7 @@ def main(lines):
     return pf.find_lowest_risk_path()
 
 
-if __name__ == '__main__':
-    with open('../data/input15.txt') as f:
+if __name__ == "__main__":
+    with open("../data/input15.txt") as f:
         lines = [line.strip() for line in f.readlines()]
     print(main(lines))

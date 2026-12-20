@@ -68,7 +68,7 @@ def main(lines):
     return sum(packet_indexes_in_correct_order)
 
 
-if __name__ == '__main__':
-    with open('../../data/2022/input13.txt') as f:
+if __name__ == "__main__":
+    with open("../../data/2022/input13.txt") as f:
         lines = [line.strip() for line in f.readlines()]
     print(main(lines))

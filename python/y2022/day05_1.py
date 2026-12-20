@@ -23,7 +23,7 @@ def build_stacks(lines):
     stacks = [list() for _ in range(num_stacks)]
     for line_index in range(i - 2, -1, -1):
         for i, c in enumerate(lines[line_index]):
-            if ord('A') <= ord(c) <= ord('Z'):
+            if ord("A") <= ord(c) <= ord("Z"):
                 # figure out what stack it goes in
                 stack_index = i // 4
                 stacks[stack_index].append(c)
@@ -34,11 +34,11 @@ def build_stacks(lines):
 def main(lines):
     stacks = build_stacks(lines)
     process_instructions(stacks, lines)
-    answer = ''.join(stack[-1] for stack in stacks)
+    answer = "".join(stack[-1] for stack in stacks)
     return answer
 
 
-if __name__ == '__main__':
-    with open('../../data/2022/input05.txt') as f:
+if __name__ == "__main__":
+    with open("../../data/2022/input05.txt") as f:
         lines = [line.rstrip() for line in f.readlines()]
     print(main(lines))

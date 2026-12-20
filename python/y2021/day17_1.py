@@ -1,9 +1,9 @@
-TEST_INPUT = 'target area: x=20..30, y=-10..-5'
-REAL_INPUT = 'target area: x=117..164, y=-140..-89'
+TEST_INPUT = "target area: x=20..30, y=-10..-5"
+REAL_INPUT = "target area: x=117..164, y=-140..-89"
 
 
 def sub_parser(block):
-    strings = block[2:].split('..')
+    strings = block[2:].split("..")
     return int(strings[0]), int(strings[1])
 
 
@@ -85,10 +85,10 @@ def main(text):
     _, _, xcoord, ycoord = text.split()
     xcoords = xcoord[2:-1]
     ycoords = ycoord[2:]
-    x0 = int(xcoords.split('..')[0])
-    x1 = int(xcoords.split('..')[1])
-    y0 = int(ycoords.split('..')[0])
-    y1 = int(ycoords.split('..')[1])
+    x0 = int(xcoords.split("..")[0])
+    x1 = int(xcoords.split("..")[1])
+    y0 = int(ycoords.split("..")[0])
+    y1 = int(ycoords.split("..")[1])
     x0, x1 = sorted([x0, x1])
     y0, y1 = sorted([y0, y1])
     max_y_vel = find_max_y_that_hits_target(x0, x1, y0, y1)
@@ -138,7 +138,7 @@ def main2(y1, y2):
     return answer
 
 
-if __name__ == '__main__':  # 9591 is too low
+if __name__ == "__main__":  # 9591 is too low
     # Ugh, I'd like to find the biggest initial velocity that lands at each point -89 to -140
     # then take the max of those values
     # and finding the maximum height reached by that initial velocity is trivial
@@ -148,7 +148,7 @@ if __name__ == '__main__':  # 9591 is too low
     # and how the heck would i do that?
     # Wait, does it turn into a quadratic equation? No, cuz it has two variables
     # start here next https://www.reddit.com/r/adventofcode/comments/rily4v/2021_day_17_part_2_never_brute_force_when_you_can/
-    with open('../data/input17.txt') as f:
+    with open("../data/input17.txt") as f:
         txt = f.read().strip()
 
     # print(main(txt))

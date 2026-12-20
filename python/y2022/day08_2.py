@@ -56,7 +56,7 @@ def main(lines):
     return highest_scenic_score
 
 
-if __name__ == '__main__':
-    with open('../../data/2022/input08.txt') as f:
+if __name__ == "__main__":
+    with open("../../data/2022/input08.txt") as f:
         lines = [line.rstrip() for line in f.readlines()]
     print(main(lines))

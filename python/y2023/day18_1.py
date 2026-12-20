@@ -19,27 +19,26 @@ def fill_in_holes(dug_holes):
         line_total = 0
         seen_upon_entering = []
         for x in range(leftest, rightest + 1):
-
             # if we newly get to rock, record what's around us
-            if (x, y) in dug_holes and (x-1, y) not in dug_holes:
+            if (x, y) in dug_holes and (x - 1, y) not in dug_holes:
                 seen_upon_entering = []
-                if (x, y-1) in dug_holes:
+                if (x, y - 1) in dug_holes:
                     seen_upon_entering.append(Direction.UP)
-                if (x, y+1) in dug_holes:
+                if (x, y + 1) in dug_holes:
                     seen_upon_entering.append(Direction.DOWN)
 
             # if we newly get to space, see if we swapped inside/outside
-            if (x, y) not in dug_holes and (x-1, y) in dug_holes:
+            if (x, y) not in dug_holes and (x - 1, y) in dug_holes:
                 if seen_upon_entering == [Direction.UP, Direction.DOWN]:
-                    assert (x-2, y) not in dug_holes
-                        # print("How did I get here")
+                    assert (x - 2, y) not in dug_holes
+                    # print("How did I get here")
                     inside = not inside
                 elif seen_upon_entering == [Direction.UP]:
-                    if (x-1, y+1) in dug_holes:
+                    if (x - 1, y + 1) in dug_holes:
                         inside = not inside
                 else:
                     assert seen_upon_entering == [Direction.DOWN]
-                    if (x-1, y-1) in dug_holes:
+                    if (x - 1, y - 1) in dug_holes:
                         inside = not inside
                 seen_upon_entering.clear()
 

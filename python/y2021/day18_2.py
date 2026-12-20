@@ -20,5 +20,5 @@ def main(filename):
     return max(magnitudes)
 
 
-if __name__ == '__main__':
-    print(main('../data/input18.txt'))
+if __name__ == "__main__":
+    print(main("../data/input18.txt"))

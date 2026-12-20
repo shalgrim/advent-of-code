@@ -1,11 +1,11 @@
 def main(p1_start, p2_start):
     scores = [0, 0]
-    positions = [p1_start-1, p2_start-1]
+    positions = [p1_start - 1, p2_start - 1]
     next_die_roll = 1
     die_rolls = 0
 
     while scores[0] < 1000 and scores[1] < 1000:
-        print(f'{scores=}')
+        print(f"{scores=}")
         total_roll = 0
         for _ in range(3):
             total_roll += next_die_roll
@@ -31,6 +31,5 @@ def main(p1_start, p2_start):
     return min(scores) * die_rolls
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     print(main(10, 8))
-

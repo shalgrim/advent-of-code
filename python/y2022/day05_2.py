@@ -20,11 +20,11 @@ def process_instructions(stacks, lines):
 def main(lines):
     stacks = build_stacks(lines)
     process_instructions(stacks, lines)
-    answer = ''.join(stack[-1] for stack in stacks)
+    answer = "".join(stack[-1] for stack in stacks)
     return answer
 
 
-if __name__ == '__main__':
-    with open('../../data/2022/input05.txt') as f:
+if __name__ == "__main__":
+    with open("../../data/2022/input05.txt") as f:
         lines = [line.rstrip() for line in f.readlines()]
     print(main(lines))

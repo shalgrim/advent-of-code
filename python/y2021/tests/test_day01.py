@@ -5,7 +5,7 @@ from day01_2 import main as main2
 
 @pytest.fixture
 def puzzle_input():
-    with open('../../data/input01.txt') as f:
+    with open("../../data/input01.txt") as f:
         return [int(line) for line in f.readlines()]
 
 

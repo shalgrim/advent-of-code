@@ -11,8 +11,8 @@
 
 def get_configuration(line):
     configuration = {}
-    input = line.split('|')[0].strip().split()
-    output = line.split('|')[1].strip().split()
+    input = line.split("|")[0].strip().split()
+    output = line.split("|")[1].strip().split()
 
     # get some known digits
     for digit in input:
@@ -55,7 +55,7 @@ def get_configuration(line):
             configuration[6] = p
 
     # determine 1 and 4 (only remaining ones) by seeing which is in digit 4
-    positions_14 = set('abcdefg').difference(set(configuration.values()))
+    positions_14 = set("abcdefg").difference(set(configuration.values()))
     for p in positions_14:
         if p in digit_4:
             configuration[1] = p
@@ -89,22 +89,22 @@ def get_output_digit(output, configuration):
     elif position_set == {0, 1, 2, 3, 5, 6}:
         return 9
     else:
-        raise Exception('unknown {position_set=}')
+        raise Exception("unknown {position_set=}")
 
 
 def get_output_display(line):
     configuration = get_configuration(line)
     reversed_configuration = {v: k for k, v in configuration.items()}
-    output = line.split('|')[1].strip().split()
+    output = line.split("|")[1].strip().split()
     output_digits = [get_output_digit(o, reversed_configuration) for o in output]
-    return int(''.join([str(od) for od in output_digits]))
+    return int("".join([str(od) for od in output_digits]))
 
 
 def main(lines):
     return sum([get_output_display(line) for line in lines])
 
 
-if __name__ == '__main__':
-    with open('../data/input08.txt') as f:
+if __name__ == "__main__":
+    with open("../data/input08.txt") as f:
         lines = [line.strip() for line in f.readlines()]
     print(main(lines))

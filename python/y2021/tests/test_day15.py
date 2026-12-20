@@ -9,19 +9,19 @@ from day15_2 import process_input_day2 as process2
 
 @pytest.fixture
 def test_input():
-    with open('../../data/test15.txt') as f:
+    with open("../../data/test15.txt") as f:
         return [line.strip() for line in f.readlines()]
 
 
 @pytest.fixture
 def puzzle_input():
-    with open('../../data/input15.txt') as f:
+    with open("../../data/input15.txt") as f:
         return [line.strip() for line in f.readlines()]
 
 
 @pytest.fixture
 def new_map():
-    with open('../../data/test15_new_map.txt') as f:
+    with open("../../data/test15_new_map.txt") as f:
         return [line.strip() for line in f.readlines()]
 
 

@@ -12,9 +12,9 @@ def get_rating(lines, rating_type):
         mcb, lcb = sort_bits_by_commonness(old_lines, i)
         for line in old_lines:
             if (
-                rating_type == 'o2'
+                rating_type == "o2"
                 and line[i] == mcb
-                or rating_type == 'co2'
+                or rating_type == "co2"
                 and line[i] == lcb
             ):
                 new_lines.append(line)
@@ -23,13 +23,13 @@ def get_rating(lines, rating_type):
 
 
 def main(lines):
-    o2_rating = get_rating(lines, 'o2')
-    co2_rating = get_rating(lines, 'co2')
+    o2_rating = get_rating(lines, "o2")
+    co2_rating = get_rating(lines, "co2")
     return o2_rating * co2_rating
 
 
-if __name__ == '__main__':
-    with open('../data/input03.txt') as f:
+if __name__ == "__main__":
+    with open("../data/input03.txt") as f:
         lines = [line.strip() for line in f.readlines()]
 
     print(main(lines))

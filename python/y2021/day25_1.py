@@ -31,26 +31,26 @@ def map_step(map):
     new_map = []
     for line in map:
         new_line = []
-        if line[0] == '.' and line[-1] == '>':
+        if line[0] == "." and line[-1] == ">":
             next_is_east = True
         else:
             next_is_east = False
 
         for pair in pairwise(line):
             if next_is_east:
-                new_line.append('>')
+                new_line.append(">")
                 next_is_east = False
-            elif pair == ('>', '.'):
-                new_line.append('.')
+            elif pair == (">", "."):
+                new_line.append(".")
                 next_is_east = True
             else:
                 new_line.append(pair[0])
 
         if next_is_east:
-            new_line.append('>')
-        elif line[-1] == '>':
-            if line[0] == '.':
-                new_line.append('.')
+            new_line.append(">")
+        elif line[-1] == ">":
+            if line[0] == ".":
+                new_line.append(".")
             else:
                 new_line.append(line[-1])
         else:
@@ -65,21 +65,21 @@ def map_step(map):
     for x in range(len(new_map[0])):
         old_first_char = new_map[0][x]
         next_is_south = (
-            True if old_first_char == '.' and new_map[-1][x] == 'v' else False
+            True if old_first_char == "." and new_map[-1][x] == "v" else False
         )
 
         if next_is_south:
-            new_map[-1][x] = 'v'
+            new_map[-1][x] = "v"
 
         for y in range(len(new_map) - 1):
             this = new_map[y][x]
             next = new_map[y + 1][x]
 
             if next_is_south:
-                new_map[y][x] = 'v'
+                new_map[y][x] = "v"
                 next_is_south = False
-            elif (this, next) == ('v', '.'):
-                new_map[y][x] = '.'
+            elif (this, next) == ("v", "."):
+                new_map[y][x] = "."
                 next_is_south = True
             else:
                 pass  # should just be able to leave it
@@ -87,17 +87,17 @@ def map_step(map):
 
         # last character
         if next_is_south:
-            new_map[-1][x] = 'v'
-        elif old_first_char == '.' and new_map[-1][x] == 'v':
-            new_map[-1][x] = '.'
+            new_map[-1][x] = "v"
+        elif old_first_char == "." and new_map[-1][x] == "v":
+            new_map[-1][x] = "."
         else:
             pass  # should be able to just leave it
 
     return new_map
 
 
-if __name__ == '__main__':
-    with open('../data/input25.txt') as f:
+if __name__ == "__main__":
+    with open("../data/input25.txt") as f:
         lines = [line.strip() for line in f.readlines()]
 
     print(main(lines))

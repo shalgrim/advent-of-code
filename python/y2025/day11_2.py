@@ -1,5 +1,3 @@
-from typing import Any
-
 from coding_puzzle_tools import read_input
 from y2025.day11_1 import get_devices
 

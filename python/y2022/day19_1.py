@@ -7,9 +7,9 @@ class Robot:
         self.costs = costs
 
     def __str__(self):
-        answer = f'produces: {self.produces}; costs:'
+        answer = f"produces: {self.produces}; costs:"
         for k, v in self.costs.items():
-            answer += f'{v} {k}, '
+            answer += f"{v} {k}, "
         return answer[:-2]
 
 
@@ -17,13 +17,13 @@ class Blueprint:
     def __init__(self, line: str):
         """It's a factory"""
         self.robots = {}
-        left_colon, right_colon = line.split(':')
+        left_colon, right_colon = line.split(":")
         self.id = int(left_colon.split()[-1])
-        sentences = right_colon.split('. ')
+        sentences = right_colon.split(". ")
         for sentence in sentences:
             print(sentence)
             produces = sentence.split()[1]
-            ingredients = sentence.split('costs ')[1].split(' and ')
+            ingredients = sentence.split("costs ")[1].split(" and ")
             robot_costs = {}
             for ingredient in ingredients:
                 number = int(ingredient.split()[0])
@@ -35,7 +35,7 @@ class Blueprint:
 def maximize_geodes(blueprint, minutes):
     resources = {}
     time_passed = 0
-    robots = [Robot('ore', {})]
+    robots = [Robot("ore", {})]
     while time_passed < minutes:
         for robot in robots:
             resources[robot.produces] += 1
@@ -49,7 +49,7 @@ def main(lines: List[str]):
     return max(answers)
 
 
-if __name__ == '__main__':
-    with open('../../data/2022/test19.txt') as f:
+if __name__ == "__main__":
+    with open("../../data/2022/test19.txt") as f:
         lines = [line.strip() for line in f.readlines()]
     print(main(lines))

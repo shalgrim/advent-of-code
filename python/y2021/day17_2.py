@@ -2,6 +2,7 @@
 target area: x=117..164, y=-140..-89
 Known: highest initial velocity that works is 139
 """
+
 from day17_1 import REAL_INPUT, input_parser
 from day17_1 import main2 as part_1
 
@@ -88,7 +89,7 @@ def get_y_ticks(initial_y_vel, top, bottom):
 def find_pairs_that_work_for_initial_yvel(
     left, right, top, bottom, min_init_xvel, max_init_xvel, initial_yvel
 ):
-    print(f'{initial_yvel=}')
+    print(f"{initial_yvel=}")
     ticks_where_y_is_in_range = get_y_ticks(initial_yvel, top, bottom)
     inner_answer = set()
     for tick in ticks_where_y_is_in_range:
@@ -125,5 +126,5 @@ def main(txt):
     return len(pairs_that_work)
 
 
-if __name__ == '__main__':  # 172 is too low
+if __name__ == "__main__":  # 172 is too low
     print(main(REAL_INPUT))

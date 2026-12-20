@@ -6,24 +6,24 @@ class Monkey:
             self.operation = lambda: int(op)
         else:
             param1, operator, param2 = op.split()
-            if operator == '+':
+            if operator == "+":
                 self.operation = (
                     lambda: self.all_monkeys[param1]() + self.all_monkeys[param2]()
                 )
-            elif operator == '-':
+            elif operator == "-":
                 self.operation = (
                     lambda: self.all_monkeys[param1]() - self.all_monkeys[param2]()
                 )
-            elif operator == '*':
+            elif operator == "*":
                 self.operation = (
                     lambda: self.all_monkeys[param1]() * self.all_monkeys[param2]()
                 )
-            elif operator == '/':
+            elif operator == "/":
                 self.operation = (
                     lambda: self.all_monkeys[param1]() / self.all_monkeys[param2]()
                 )
             else:
-                print('why are you here')
+                print("why are you here")
 
     def __call__(self, *args, **kwargs):
         return self.operation()
@@ -32,7 +32,7 @@ class Monkey:
 def build_monkeys(lines):
     monkeys = {}
     for line in lines:
-        monkey_id, monkey_op = line.split(':')
+        monkey_id, monkey_op = line.split(":")
         monkeys[monkey_id] = Monkey(monkey_id, monkey_op, monkeys)
 
     return monkeys
@@ -40,10 +40,10 @@ def build_monkeys(lines):
 
 def main(lines):
     monkeys = build_monkeys(lines)
-    return monkeys['root']()
+    return monkeys["root"]()
 
 
-if __name__ == '__main__':
-    with open('../../data/2022/input21.txt') as f:
+if __name__ == "__main__":
+    with open("../../data/2022/input21.txt") as f:
         lines = [line.strip() for line in f.readlines()]
     print(main(lines))

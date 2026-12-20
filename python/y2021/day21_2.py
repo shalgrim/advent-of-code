@@ -13,6 +13,7 @@ So you can make copies of universes with counts and go from there
 You will probably also need to consolidate based on scores and positions after each player's turn or after each round
 However, since we're only going to a total of 21, just managing the above might be enough
 """
+
 from collections import defaultdict
 
 
@@ -59,10 +60,10 @@ def generate_roll(game_key):
 def main(p1_start, p2_start):
     # represent a game as (p1_score, p2_score, p1_position, p2_position, next_player)
     games = defaultdict(int)
-    games[(0, 0, p1_start-1, p2_start-1, 0)] = 1
+    games[(0, 0, p1_start - 1, p2_start - 1, 0)] = 1
 
     while any([key[0] < 21 and key[1] < 21 for key in games.keys()]):
-        print(f'{len(games)=}')
+        print(f"{len(games)=}")
         new_games = defaultdict(int)
         for game_key, game_count in games.items():
             if game_key[0] >= 21 or game_key[1] >= 21:
@@ -80,7 +81,7 @@ def main(p1_start, p2_start):
     return p1_wins, p2_wins
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     # 4, 8 is test input:
     # 10, 8 is my actual input
     print(main(10, 8))

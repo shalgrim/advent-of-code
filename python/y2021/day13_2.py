@@ -7,14 +7,14 @@ def graph_coordinates(coordinates):
 
     lines = []
 
-    for y in range(max_y+1):
-        line = ''
-        for x in range(max_x+1):
-            line += '#' if (x, y) in coordinates else '.'
+    for y in range(max_y + 1):
+        line = ""
+        for x in range(max_x + 1):
+            line += "#" if (x, y) in coordinates else "."
 
         lines.append(line)
 
-    return '\n'.join(lines)
+    return "\n".join(lines)
 
 
 def main(lines):
@@ -23,7 +23,7 @@ def main(lines):
     for axis, value in instructions:
         new_coordinates = set()
         for x, y in coordinates:
-            if axis == 'x':
+            if axis == "x":
                 if x > value:
                     distance = x - value
                     new_coordinates.add(((value - distance), y))
@@ -41,8 +41,8 @@ def main(lines):
     return graph_coordinates(coordinates)
 
 
-if __name__ == '__main__':
-    with open('../data/input13.txt') as f:
+if __name__ == "__main__":
+    with open("../data/input13.txt") as f:
         lines = [line.strip() for line in f.readlines()]
 
     print(main(lines))

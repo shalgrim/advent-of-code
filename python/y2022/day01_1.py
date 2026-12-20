@@ -16,8 +16,8 @@ def main(lines):
     return max(elf_sums)
 
 
-if __name__ == '__main__':
-    with open('../data/input01.txt') as f:
+if __name__ == "__main__":
+    with open("../data/input01.txt") as f:
         lines = [line.strip() for line in f.readlines()]
     answer = main(lines)
     print(answer)

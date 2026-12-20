@@ -28,7 +28,7 @@ class Grid:
     def search(self, position, moves, visited):
         visited[position] = moves
         if position == self.dest:
-            print(f'reached destination in {moves} moves')
+            print(f"reached destination in {moves} moves")
             return moves
 
         moves_to_destination = []
@@ -47,11 +47,11 @@ def build_grid(lines):
     grid = Grid()
     for y, line in enumerate(lines):
         for x, char in enumerate(line):
-            if char == 'S':
-                grid.points[(x, y)] = ord('a')
+            if char == "S":
+                grid.points[(x, y)] = ord("a")
                 grid.start = (x, y)
-            elif char == 'E':
-                grid.points[(x, y)] = ord('z')
+            elif char == "E":
+                grid.points[(x, y)] = ord("z")
                 grid.dest = (x, y)
             else:
                 grid.points[(x, y)] = ord(char)
@@ -87,7 +87,7 @@ def bfs_to_dest(grid, search_start=None, known_shortest=math.inf):
     return moves
 
 
-if __name__ == '__main__':
-    with open('../../data/2022/input12.txt') as f:
+if __name__ == "__main__":
+    with open("../../data/2022/input12.txt") as f:
         lines = [line.strip() for line in f.readlines()]
     print(main(lines))

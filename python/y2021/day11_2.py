@@ -27,8 +27,8 @@ def main(lines):
     return steps
 
 
-if __name__ == '__main__':
-    with open('../data/input11.txt') as f:
+if __name__ == "__main__":
+    with open("../data/input11.txt") as f:
         PUZZLE_INPUT = [line.strip() for line in f.readlines()]
 
     print(main(PUZZLE_INPUT))

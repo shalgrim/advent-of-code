@@ -6,9 +6,9 @@ def main(lines):
     position = 0
 
     for command, value in commands:
-        if command == 'down':
+        if command == "down":
             aim += value
-        elif command == 'up':
+        elif command == "up":
             aim -= value
         else:
             position += value
@@ -17,8 +17,8 @@ def main(lines):
     return depth * position
 
 
-if __name__ == '__main__':
-    with open('../data/input02.txt') as f:
+if __name__ == "__main__":
+    with open("../data/input02.txt") as f:
         lines = [line.strip() for line in f.readlines()]
 
     print(main(lines))

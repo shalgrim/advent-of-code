@@ -1,4 +1,4 @@
-class Board():
+class Board:
     WINNERS = [
         set([(0, 0), (0, 1), (0, 2), (0, 3), (0, 4)]),
         set([(1, 0), (1, 1), (1, 2), (1, 3), (1, 4)]),
@@ -29,7 +29,9 @@ class Board():
 
     @property
     def winner(self):
-        return any([len(winner.intersection(self.marked)) >= 5 for winner in Board.WINNERS])
+        return any(
+            [len(winner.intersection(self.marked)) >= 5 for winner in Board.WINNERS]
+        )
 
     def score(self, last_number_called):
         uncalled_numbers = []
@@ -47,13 +49,13 @@ def build_boards(lines):
         if not lines[i]:
             i += 1
             continue
-        boards.append(Board(lines[i:i+5]))
+        boards.append(Board(lines[i : i + 5]))
         i += 5
     return boards
 
 
 def main(lines):
-    numbers_to_draw = [int(number) for number in lines[0].split(',')]
+    numbers_to_draw = [int(number) for number in lines[0].split(",")]
     boards = build_boards(lines[2:])
 
     for number in numbers_to_draw:
@@ -63,8 +65,8 @@ def main(lines):
                 return board.score(number)
 
 
-if __name__ == '__main__':
-    with open('../data/input04.txt') as f:
+if __name__ == "__main__":
+    with open("../data/input04.txt") as f:
         lines = [line.strip() for line in f.readlines()]
 
     print(main(lines))

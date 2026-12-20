@@ -33,7 +33,9 @@ class SnailfishNumber:
 
     def magnitude(self):
         left_val = self.left if isinstance(self.left, int) else self.left.magnitude()
-        right_val = self.right if isinstance(self.right, int) else self.right.magnitude()
+        right_val = (
+            self.right if isinstance(self.right, int) else self.right.magnitude()
+        )
         return 3 * left_val + 2 * right_val
 
     def can_explode(self):
@@ -144,7 +146,7 @@ class SnailfishNumber:
         elif self.parent.right is self:
             self.parent.right = 0
         else:
-            raise Exception('Did not expect to be here')
+            raise Exception("Did not expect to be here")
 
         del self.nodes[self.node_val]
 
@@ -204,9 +206,9 @@ def needs_to_explode(raw_snailfish_number):
     for c in srep:
         if depth == 5:
             return True
-        if c == '[':
+        if c == "[":
             depth += 1
-        elif c == ']':
+        elif c == "]":
             depth -= 1
 
     return False
@@ -257,5 +259,5 @@ def main(filename):
     return SnailfishNumber(reduction).magnitude()
 
 
-if __name__ == '__main__':
-    print(main('../data/input18.txt'))
+if __name__ == "__main__":
+    print(main("../data/input18.txt"))

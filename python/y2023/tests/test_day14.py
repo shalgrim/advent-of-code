@@ -14,6 +14,7 @@ def tilted_north():
     with open("../../../data/2023/test14_rolled.txt") as f:
         return f.read().strip()
 
+
 @pytest.fixture
 def cycled_once():
     with open("../../../data/2023/test14_cycled1.txt") as f:

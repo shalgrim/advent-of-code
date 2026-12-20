@@ -3,11 +3,11 @@ from collections import defaultdict
 
 def parse_line(line):
     on_or_off, remainder = line.split()
-    on_or_off = 1 if on_or_off == 'on' else 0
-    raw_x, raw_y, raw_z = remainder.split(',')
-    x1, x2 = raw_x[2:].split('..')
-    y1, y2 = raw_y[2:].split('..')
-    z1, z2 = raw_z[2:].split('..')
+    on_or_off = 1 if on_or_off == "on" else 0
+    raw_x, raw_y, raw_z = remainder.split(",")
+    x1, x2 = raw_x[2:].split("..")
+    y1, y2 = raw_y[2:].split("..")
+    z1, z2 = raw_z[2:].split("..")
     return on_or_off, int(x1), int(x2), int(y1), int(y2), int(z1), int(z2)
 
 
@@ -36,10 +36,10 @@ def main(lines):
     return num_cubes_on
 
 
-if __name__ == '__main__':
-    with open('../data/input22.txt') as f:
-    # with open('../data/test22_1.txt') as f:  # 39 == correct
-    # with open('../data/test22_2.txt') as f:  # 590784 == correct
+if __name__ == "__main__":
+    with open("../data/input22.txt") as f:
+        # with open('../data/test22_1.txt') as f:  # 39 == correct
+        # with open('../data/test22_2.txt') as f:  # 590784 == correct
         lines = [line.strip() for line in f.readlines()]
 
     print(main(lines))

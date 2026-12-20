@@ -1,7 +1,7 @@
 def build_cubes(lines):
     cubes = []
     for line in lines:
-        x, y, z = [int(num) for num in line.split(',')]
+        x, y, z = [int(num) for num in line.split(",")]
         cubes.append((x, y, z))
     return cubes
 
@@ -27,7 +27,7 @@ def main(lines):
     return sum(open_sides(cube, cubes) for cube in cubes)
 
 
-if __name__ == '__main__':
-    with open('../../data/2022/input18.txt') as f:
+if __name__ == "__main__":
+    with open("../../data/2022/input18.txt") as f:
         lines = [line.strip() for line in f.readlines()]
     print(main(lines))

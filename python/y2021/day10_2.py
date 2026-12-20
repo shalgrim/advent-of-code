@@ -1,7 +1,7 @@
 from day10_1 import OPENERS, score_of_first_syntax_error_in_line_if_corrupted
 
-RELATED = {'(': ')', '[': ']', '{': '}', '<': '>'}
-VALUES = {')': 1, ']': 2, '}': 3, '>': 4}
+RELATED = {"(": ")", "[": "]", "{": "}", "<": ">"}
+VALUES = {")": 1, "]": 2, "}": 3, ">": 4}
 
 
 def complete_line(line):
@@ -12,7 +12,7 @@ def complete_line(line):
         else:
             stack.pop()
 
-    completion = ''
+    completion = ""
     for c in stack[::-1]:
         completion += RELATED[c]
 
@@ -40,8 +40,8 @@ def main(lines):
     return sorted_scores[len(sorted_scores) // 2]
 
 
-if __name__ == '__main__':
-    with open('../data/input10.txt') as f:
+if __name__ == "__main__":
+    with open("../data/input10.txt") as f:
         lines = [line.strip() for line in f.readlines()]
 
     print(main(lines))

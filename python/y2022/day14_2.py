@@ -24,17 +24,17 @@ class Map2(Map):
         lines = []
         for y in range(self.max_depth):
             line = []
-            for x in range(leftmost, rightmost+1):
+            for x in range(leftmost, rightmost + 1):
                 if (x, y) in self.rocks:
-                    line.append('#')
+                    line.append("#")
                 elif (x, y) in self.sand:
-                    line.append('o')
+                    line.append("o")
                 else:
-                    line.append('.')
-            lines.append(''.join(line))
-        last_line = '#' * (rightmost - leftmost + 1)
+                    line.append(".")
+            lines.append("".join(line))
+        last_line = "#" * (rightmost - leftmost + 1)
         lines.append(last_line)
-        return '\n'.join(lines)
+        return "\n".join(lines)
 
 
 def main(lines):
@@ -45,7 +45,9 @@ def main(lines):
             leftmost = min(sand[0] for sand in map.sand)
             rightmost = max(sand[0] for sand in map.sand)
             print(map)
-            print (f'========ENDMAP======={len(map.sand)=}========{leftmost=}========={rightmost=}')
+            print(
+                f"========ENDMAP======={len(map.sand)=}========{leftmost=}========={rightmost=}"
+            )
             # print(f'current sand: {len(map.sand)}')
             # # print(f'lowest sand: {max(sand[1] for sand in map.sand)}')
             # highest_sand = min(sand[1] for sand in map.sand)
@@ -59,7 +61,7 @@ def main(lines):
     return len(map.sand)
 
 
-if __name__ == '__main__':
-    with open('../../data/2022/input14.txt') as f:
+if __name__ == "__main__":
+    with open("../../data/2022/input14.txt") as f:
         lines = [line.strip() for line in f.readlines()]
     print(main(lines))

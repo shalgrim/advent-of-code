@@ -123,7 +123,7 @@ def calculate(bin_string, cursor=0):
         length_type_id = bin_string[cursor]
         cursor += 1
 
-        if length_type_id == '0':
+        if length_type_id == "0":
             num_bits = int(bin_string[cursor : cursor + 15], 2)
             cursor += 15
             value, cursor = add_num_bits(bin_string, num_bits, cursor)
@@ -135,7 +135,7 @@ def calculate(bin_string, cursor=0):
         length_type_id = bin_string[cursor]
         cursor += 1
 
-        if length_type_id == '0':
+        if length_type_id == "0":
             num_bits = int(bin_string[cursor : cursor + 15], 2)
             cursor += 15
             value, cursor = prod_num_bits(bin_string, num_bits, cursor)
@@ -146,7 +146,7 @@ def calculate(bin_string, cursor=0):
     elif packet_type == 2:  # minimum
         length_type_id = bin_string[cursor]
         cursor += 1
-        if length_type_id == '0':
+        if length_type_id == "0":
             num_bits = int(bin_string[cursor : cursor + 15], 2)
             cursor += 15
             value, cursor = minimum_num_bits(bin_string, num_bits, cursor)
@@ -157,7 +157,7 @@ def calculate(bin_string, cursor=0):
     elif packet_type == 3:  # maximum
         length_type_id = bin_string[cursor]
         cursor += 1
-        if length_type_id == '0':
+        if length_type_id == "0":
             num_bits = int(bin_string[cursor : cursor + 15], 2)
             cursor += 15
             value, cursor = maximum_num_bits(bin_string, num_bits, cursor)
@@ -168,7 +168,7 @@ def calculate(bin_string, cursor=0):
     elif packet_type == 5:  # greater_than
         length_type_id = bin_string[cursor]
         cursor += 1
-        if length_type_id == '0':
+        if length_type_id == "0":
             num_bits = int(bin_string[cursor : cursor + 15], 2)
             cursor += 15
             value, cursor = gt_num_bits(bin_string, num_bits, cursor)
@@ -179,7 +179,7 @@ def calculate(bin_string, cursor=0):
     elif packet_type == 6:  # less_than
         length_type_id = bin_string[cursor]
         cursor += 1
-        if length_type_id == '0':
+        if length_type_id == "0":
             num_bits = int(bin_string[cursor : cursor + 15], 2)
             cursor += 15
             value, cursor = lt_num_bits(bin_string, num_bits, cursor)
@@ -190,7 +190,7 @@ def calculate(bin_string, cursor=0):
     elif packet_type == 7:  # equal
         length_type_id = bin_string[cursor]
         cursor += 1
-        if length_type_id == '0':
+        if length_type_id == "0":
             num_bits = int(bin_string[cursor : cursor + 15], 2)
             cursor += 15
             value, cursor = eq_num_bits(bin_string, num_bits, cursor)
@@ -199,7 +199,7 @@ def calculate(bin_string, cursor=0):
             cursor += 11
             value, cursor = eq_num_subpackets(bin_string, num_subpackets, cursor)
     else:
-        raise NotImplementedError(f'{packet_type=}')
+        raise NotImplementedError(f"{packet_type=}")
 
     return value, cursor
 
@@ -209,8 +209,8 @@ def main(hex_string):
     return calculate(bin_string)[0]
 
 
-if __name__ == '__main__':  # 180890865630 is too low
-    with open('../data/input16.txt') as f:
+if __name__ == "__main__":  # 180890865630 is too low
+    with open("../data/input16.txt") as f:
         number = f.read().strip()
 
     print(main(number))

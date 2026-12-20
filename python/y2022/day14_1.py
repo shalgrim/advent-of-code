@@ -5,13 +5,13 @@ class Map:
         self.sand = set()
 
         for line in lines:
-            coordinate_pairs = line.split(' -> ')
+            coordinate_pairs = line.split(" -> ")
             for i, cp in enumerate(coordinate_pairs[:-1]):
-                x = int(cp.split(',')[0])
-                y = int(cp.split(',')[1])
+                x = int(cp.split(",")[0])
+                y = int(cp.split(",")[1])
                 next_pair = coordinate_pairs[i + 1]
-                next_x = int(next_pair.split(',')[0])
-                next_y = int(next_pair.split(',')[1])
+                next_x = int(next_pair.split(",")[0])
+                next_y = int(next_pair.split(",")[1])
 
                 if x == next_x:  # vertical
                     lower = y if y < next_y else next_y
@@ -62,7 +62,7 @@ def main(lines):
     return len(map.sand)
 
 
-if __name__ == '__main__':
-    with open('../../data/2022/input14.txt') as f:
+if __name__ == "__main__":
+    with open("../../data/2022/input14.txt") as f:
         lines = [line.strip() for line in f.readlines()]
     print(main(lines))

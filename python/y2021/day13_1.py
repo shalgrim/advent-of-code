@@ -2,12 +2,12 @@ def prepare_input(lines):
     coordinates = set()
     instructions = []
     for line in lines:
-        if ',' in line:
-            x, y = line.split(',')
+        if "," in line:
+            x, y = line.split(",")
             coordinates.add((int(x), int(y)))
-        elif line.startswith('fold'):
+        elif line.startswith("fold"):
             final = line.split()[2]
-            axis, value = final.split('=')
+            axis, value = final.split("=")
             instructions.append((axis, int(value)))
     return coordinates, instructions
 
@@ -30,8 +30,8 @@ def main(lines):
     return len(coordinates)
 
 
-if __name__ == '__main__':
-    with open('../data/input13.txt') as f:
+if __name__ == "__main__":
+    with open("../data/input13.txt") as f:
         lines = [line.strip() for line in f.readlines()]
 
     print(main(lines))

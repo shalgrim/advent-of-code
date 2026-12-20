@@ -58,17 +58,17 @@ class Sensor:
 
 
 def coordinates_from_line(line_info):
-    initial_stuff, y_info = line_info.split(',')
+    initial_stuff, y_info = line_info.split(",")
     x_info = initial_stuff.split()[-1]
-    x = int(x_info.split('=')[1])
-    y = int(y_info.split('=')[1])
+    x = int(x_info.split("=")[1])
+    y = int(y_info.split("=")[1])
     return x, y
 
 
 def build_sensors(lines):
     sensors = []
     for line in lines:
-        sensor_info, beacon_info = line.split(': ')
+        sensor_info, beacon_info = line.split(": ")
         beacon_coordinates = coordinates_from_line(beacon_info)
         sensor_coordinates = coordinates_from_line(sensor_info)
         sensors.append(Sensor(sensor_coordinates, beacon_coordinates))
@@ -92,9 +92,9 @@ def get_impossibles(sensors, all_known_beacons, y):
     return answer
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     # with open('../../data/2022/test15.txt') as f:
-    with open('../../data/2022/input15.txt') as f:
+    with open("../../data/2022/input15.txt") as f:
         lines = [line.strip() for line in f.readlines()]
     # print(main(lines, 10))
     print(main(lines, 2_000_000))

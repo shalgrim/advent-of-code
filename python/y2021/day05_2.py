@@ -23,7 +23,12 @@ def main(inlines):
             lower_y = min(line.y1, line.y2)
             upper_y = max(line.y1, line.y2)
 
-            if lower_x == line.x1 and lower_y == line.y1 or lower_x == line.x2 and lower_y == line.y2:
+            if (
+                lower_x == line.x1
+                and lower_y == line.y1
+                or lower_x == line.x2
+                and lower_y == line.y2
+            ):
                 ## it's a backslash \ line
                 y = lower_y - 1
                 for x in range(lower_x, upper_x + 1):
@@ -41,8 +46,8 @@ def main(inlines):
     return num_crosses
 
 
-if __name__ == '__main__':
-    with open('../data/input05.txt') as f:
+if __name__ == "__main__":
+    with open("../data/input05.txt") as f:
         lines = [line.strip() for line in f.readlines()]
 
     print(main(lines))

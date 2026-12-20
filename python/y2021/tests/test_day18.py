@@ -68,19 +68,19 @@ def test_reduce():
 
 
 def test_reduce_from_file():
-    assert reduce_from_file('../../data/test18_1.txt') == [
+    assert reduce_from_file("../../data/test18_1.txt") == [
         [[[1, 1], [2, 2]], [3, 3]],
         [4, 4],
     ]
-    assert reduce_from_file('../../data/test18_2.txt') == [
+    assert reduce_from_file("../../data/test18_2.txt") == [
         [[[3, 0], [5, 3]], [4, 4]],
         [5, 5],
     ]
-    assert reduce_from_file('../../data/test18_3.txt') == [
+    assert reduce_from_file("../../data/test18_3.txt") == [
         [[[5, 0], [7, 4]], [5, 5]],
         [6, 6],
     ]
-    assert reduce_from_file('../../data/test18_4.txt') == [
+    assert reduce_from_file("../../data/test18_4.txt") == [
         [[[8, 7], [7, 7]], [[8, 6], [7, 7]]],
         [[[0, 7], [6, 6]], [8, 7]],
     ]
@@ -96,4 +96,4 @@ def test_magnitude():
 
 
 def test_main2():
-    assert main2('../../data/test18_5.txt') == 3993
+    assert main2("../../data/test18_5.txt") == 3993

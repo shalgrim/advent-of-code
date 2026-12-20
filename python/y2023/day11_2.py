@@ -38,7 +38,7 @@ def main(lines, expansion=1_000_000):
         Path(*pair) for pair in itertools.combinations_with_replacement(galaxies, 2)
     ]
     for path in paths:
-        path.calc_distance(empty_rows, empty_columns, expansion-1)
+        path.calc_distance(empty_rows, empty_columns, expansion - 1)
 
     return sum(path.distance for path in paths)
 
