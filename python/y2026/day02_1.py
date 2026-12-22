@@ -9,7 +9,7 @@ class Waypoints(IntEnum):
     """TO LEARN: There should be some way to turn each char into an int and subtract"""
 
     R = 0
-    O = 1  # TO LEARN: How do I turn off the ruff check E741 ambiguous variable name here?
+    O = 1  # noqa E741
     Y = 2
     G = 3
     B = 4
@@ -29,18 +29,13 @@ def circular_subtract(frum: int, to: int, mod=6) -> int:
 
 def main(program: str):
     answer = 0
-    prev_char = None
+    prev_char = "r"
 
     # TO LEARN: There's a way to grab pairs, maybe itertools?
-    prev_char = program[-1]
-    for c in program[-2::-1]:
+    for next_char in program:
         # TO LEARN: There's got to be a way to do a circular subtraction that makes more sense
-        answer += circular_subtract(VALUES[c], VALUES[prev_char])
-        prev_char = c
-    if program[0] == "r":
-        answer += 6
-    else:
-        answer += VALUES[program[0]]
+        answer += circular_subtract(VALUES[prev_char], VALUES[next_char])
+        prev_char = next_char
     return answer
 
 
