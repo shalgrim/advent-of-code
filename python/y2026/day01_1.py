@@ -7,7 +7,7 @@ from coding_puzzle_tools import read_input
 def main(lines):
     nums = [int(line) for line in lines]
     counts = Counter(nums)
-    return prod([t[0] for t in counts.most_common(3)])
+    return prod(element for element, _ in counts.most_common(3))
 
 
 if __name__ == "__main__":
