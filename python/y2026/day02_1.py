@@ -1,4 +1,4 @@
-from enum import IntEnum
+import itertools
 
 from coding_puzzle_tools import InputMode, read_input
 
@@ -7,21 +7,17 @@ ORDER = "roygbv"
 VALUES = {c: i for i, c in enumerate(ORDER)}
 
 
-def modulo_subtraction(frum: int, to: int, mod=6) -> int:
+def modulo_subtraction(frum: int, to: int, mod: int) -> int:
     if (intermediate := to - frum) > 0:
         return intermediate
     return intermediate + 6
 
 
 def main(program: str):
-    answer = 0
-    prev_char = "r"
-
-    # TO LEARN: There's a way to grab pairs, maybe itertools?
-    for next_char in program:
-        answer += modulo_subtraction(VALUES[prev_char], VALUES[next_char])
-        prev_char = next_char
-    return answer
+    return sum(
+        modulo_subtraction(VALUES[prev_char], VALUES[next_char], 6)
+        for prev_char, next_char in itertools.pairwise("r" + program)
+    )
 
 
 if __name__ == "__main__":
