@@ -31,3 +31,7 @@ def test_part1(data_file):
 )
 def test_part2_examples(test_input, expected):
     assert main2(test_input) == expected
+
+
+def test_part2(data_file):
+    assert main2(data_file) == 6007
