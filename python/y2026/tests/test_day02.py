@@ -2,8 +2,7 @@ from pathlib import Path
 
 import pytest
 from y2026.day02_1 import main
-
-# from y2026.day01_2 import main as main2
+from y2026.day02_2 import main as main2
 
 REPO_ROOT = Path(__file__).parents[3]
 DATA_DIR = REPO_ROOT / "data" / "2026"
@@ -26,6 +25,9 @@ def test_part1(data_file):
     assert main(data_file) == 3625
 
 
-# def test_part2(data_file):
-#     assert main2(data_file_test) == 193050
-#     assert main2(data_file) == 102181716
+@pytest.mark.parametrize(
+    "test_input, expected",
+    [("rybryb", 32), ("vrvbvg", 33), ("groovyyoyo", 55), ("roygbvroygbvroygbv", 103)],
+)
+def test_part2_examples(test_input, expected):
+    assert main2(test_input) == expected
