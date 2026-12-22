@@ -4,27 +4,13 @@ from coding_puzzle_tools import InputMode, read_input
 
 ORDER = "roygbv"
 
-
-class Waypoints(IntEnum):
-    """TO LEARN: There should be some way to turn each char into an int and subtract"""
-
-    R = 0
-    O = 1  # noqa E741
-    Y = 2
-    G = 3
-    B = 4
-    V = 5
-
-
 VALUES = {c: i for i, c in enumerate(ORDER)}
 
 
-def circular_subtract(frum: int, to: int, mod=6) -> int:
-    if to > frum:
-        return to - frum
-    if to == frum:
-        return mod
-    return mod - (frum - to)
+def modulo_subtraction(frum: int, to: int, mod=6) -> int:
+    if (intermediate := to - frum) > 0:
+        return intermediate
+    return intermediate + 6
 
 
 def main(program: str):
@@ -33,8 +19,7 @@ def main(program: str):
 
     # TO LEARN: There's a way to grab pairs, maybe itertools?
     for next_char in program:
-        # TO LEARN: There's got to be a way to do a circular subtraction that makes more sense
-        answer += circular_subtract(VALUES[prev_char], VALUES[next_char])
+        answer += modulo_subtraction(VALUES[prev_char], VALUES[next_char])
         prev_char = next_char
     return answer
 
