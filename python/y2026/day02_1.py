@@ -1,6 +1,6 @@
 import itertools
 
-from coding_puzzle_tools import InputMode, read_input
+from coding_puzzle_tools import read_input_text
 
 ORDER = "roygbv"
 
@@ -23,4 +23,4 @@ def main(program: str):
 if __name__ == "__main__":
     # TO LEARN: Now I have a yellow typing squiggle because I'm sending in str or list[str] to str
     # but there's some way to make it discriminate based on mode, right?
-    print(main(read_input(mode=InputMode.TEXT)))
+    print(main(read_input_text()))

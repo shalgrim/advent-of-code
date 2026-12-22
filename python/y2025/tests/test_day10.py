@@ -1,4 +1,5 @@
 import pytest
+
 from y2025.day10_1 import main
 from y2025.day10_2 import get_total_joltage
 from y2025.day10_2 import main as main2

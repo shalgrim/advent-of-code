@@ -1,7 +1,7 @@
 from collections import Counter
 from math import prod
 
-from coding_puzzle_tools import read_input
+from coding_puzzle_tools import read_input_lines
 
 
 def main(lines):
@@ -11,4 +11,4 @@ def main(lines):
 
 
 if __name__ == "__main__":
-    print(main(read_input()))
+    print(main(read_input_lines()))

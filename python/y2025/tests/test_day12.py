@@ -1,4 +1,5 @@
 import pytest
+
 from y2025.day12_1 import main
 from y2025.day12_2 import main as main2
 
