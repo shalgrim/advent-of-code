@@ -9,7 +9,7 @@ def main(program: str) -> int:
     # put colors in order that produces longest path
     longest_order = ORDER[0] + ORDER[1:][::-1]
     counts = Counter(program)
-    present = [c for c in longest_order if counts[c]]
+    present = ["r"] + [c for c in longest_order[1:] if counts[c]]
 
     # count values for repeating colors
     answer = counts["r"] * len(ORDER)
