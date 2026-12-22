@@ -14,12 +14,15 @@ def data_file():
     return (DATA_DIR / "input02.txt").read_text().strip()
 
 
+@pytest.mark.parametrize(
+    "test_input, expected",
+    [("obbvb", 16), ("roygbv", 11), ("vbgyor", 30), ("vvvvvv", 35)],
+)
+def test_part1_examples(test_input, expected, data_file):
+    assert main(test_input) == expected
+
+
 def test_part1(data_file):
-    # TOLEARN: Should be a way to parameterize these
-    assert main("obbvb") == 16
-    assert main("roygbv") == 11
-    assert main("vbgyor") == 30
-    assert main("vvvvvv") == 35
     assert main(data_file) == 3625
 
 
