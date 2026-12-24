@@ -37,9 +37,9 @@ def data_file():
 def test_part1(
     data_file_test_1, data_file_test_2, data_file_test_3, data_file_test_4, data_file
 ):
-    # assert main(data_file_test_1) == 1
-    # assert main(data_file_test_2) == 1
-    # assert main(data_file_test_3) == 1
+    assert main(data_file_test_1) == 1
+    assert main(data_file_test_2) == 1
+    assert main(data_file_test_3) == 1
     assert main(data_file_test_4) == 1
     # assert main(data_file) == 39288496
 

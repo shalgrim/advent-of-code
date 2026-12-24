@@ -14,7 +14,7 @@ def main(lines) -> int:
         same_column = [p for p in tree_points if p[0] == x and p[1] > y]
         for p1 in same_row:
             for p2 in same_column:  # TO LEARN: There has to be an itertools for this
-                if (p1[0], p2[1]) in tree_points:
+                if p1[0] - x == p2[1] - y and (p1[0], p2[1]) in tree_points:
                     answer += 1
     return answer
 
