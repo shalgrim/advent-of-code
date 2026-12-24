@@ -11,7 +11,7 @@ def main(lines) -> int:
                 tree_points.add((x, y))
 
     answer = 0
-    for x, y in sorted(list(tree_points), key=lambda t: (t[0], t[1])):
+    for x, y in tree_points:
         same_row = [p for p in tree_points if p[1] == y and p[0] > x]
         same_column = [p for p in tree_points if p[0] == x and p[1] > y]
         for p1, p2 in itertools.product(same_row, same_column):
