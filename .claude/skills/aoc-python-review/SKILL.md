@@ -12,11 +12,12 @@ Feedback on Scott's Advent of Code solutions in `python/`. Scott uses it to lear
 - **One piece at a time.** Send one item, then stop and wait. Don't stack items.
 - **One change, one reason per piece.** If an idea has several parts, split it into separate pieces. A piece that bundles a rename, a `splitlines()` change, and a helper was called "confusing."
 - **Re-read the file right before suggesting anything.** Scott edits and commits between turns. Suggesting something that already exists (e.g. a test that's already in the file) wastes his time and reads as careless. Check `git log` and the current file, not an earlier read.
-- **Give a snippet, don't edit the file.** Scott makes his own changes so he learns from them. Show the change and why it helps. Only edit files if he explicitly asks.
+- **Nudge, don't solve.** Point to the idea behind the change and ask what he'd try. Show a snippet only if he asks, or has tried it and is stuck. Never edit the file.
+- **Don't re-run the tests to check his change.** He checks his own work. When he says he's done, move on to the next piece.
 - **End each piece with "Do you like this one?"** and stop.
 - **Keep the Insight block short:** one or two bullets, specific to this code.
 - **When Scott asks a question about a piece,** answer it directly before moving on. If the question shows the piece was unclear, rewrite it more simply.
-- **When he rejects a piece,** acknowledge it in one line and drop that kind of suggestion. Don't defend it.
+- **When he rejects a piece,** confirm in one line that you're both talking about the same change, then drop that kind of suggestion. Don't defend it, and don't give a replacement unless he asks.
 
 ## TO LEARN markers
 

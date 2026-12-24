@@ -4,11 +4,12 @@ from coding_puzzle_tools import read_input_lines
 
 
 def main(lines) -> int:
-    tree_points = set()
-    for y, line in enumerate(lines):
-        for x, char in enumerate(line):
-            if char == "#":
-                tree_points.add((x, y))
+    tree_points = {
+        (x, y)
+        for y, line in enumerate(lines)
+        for x, char in enumerate(line)
+        if char == "#"
+    }
 
     answer = 0
     for x, y in tree_points:
