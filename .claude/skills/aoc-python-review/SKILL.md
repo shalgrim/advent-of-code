@@ -18,6 +18,14 @@ Feedback on Scott's Advent of Code solutions in `python/`. Scott uses it to lear
 - **When Scott asks a question about a piece,** answer it directly before moving on. If the question shows the piece was unclear, rewrite it more simply.
 - **When he rejects a piece,** acknowledge it in one line and drop that kind of suggestion. Don't defend it.
 
+## TO LEARN markers
+
+Scott leaves `# TO LEARN: <question>` comments in solutions and tests where he wants to learn something. Address these before other pieces:
+
+- **Nudge, don't solve.** Point to the module, function, or idea to look up, and ask what he'd try.
+- **No snippet** unless he asks for one or has already tried it.
+- Leave the marker in place. He removes it when he's done.
+
 ## What Scott has said he wants
 
 - Idiomatic Python that names what it means: unpack tuples (`num, _` instead of `t[0]`) and drop needless `[]` around generators passed to `prod`, `sum`, `Counter`, and similar.
