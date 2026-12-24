@@ -16,7 +16,9 @@ uv add <package>         # add a runtime dependency (updates pyproject.toml and 
 uv add --dev <package>   # add a dev dependency
 ```
 
-The Python version is pinned in `python/.python-version`. Don't edit `uv.lock` by hand.
+`coding-puzzle-tools` is a local path dependency, so it must be cloned as a sibling of this repo (`../../coding-puzzle-tools` from `python/`) or `uv sync` fails.
+
+The Python floor is `requires-python` in `pyproject.toml`. `python/.python-version` is gitignored and per-machine: run `uv python pin 3.15` locally if you want one. Don't edit `uv.lock` by hand.
 
 ## Repository Structure
 

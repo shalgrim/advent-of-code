@@ -7,20 +7,20 @@ class Monkey:
         else:
             param1, operator, param2 = op.split()
             if operator == "+":
-                self.operation = (
-                    lambda: self.all_monkeys[param1]() + self.all_monkeys[param2]()
+                self.operation = lambda: (
+                    self.all_monkeys[param1]() + self.all_monkeys[param2]()
                 )
             elif operator == "-":
-                self.operation = (
-                    lambda: self.all_monkeys[param1]() - self.all_monkeys[param2]()
+                self.operation = lambda: (
+                    self.all_monkeys[param1]() - self.all_monkeys[param2]()
                 )
             elif operator == "*":
-                self.operation = (
-                    lambda: self.all_monkeys[param1]() * self.all_monkeys[param2]()
+                self.operation = lambda: (
+                    self.all_monkeys[param1]() * self.all_monkeys[param2]()
                 )
             elif operator == "/":
-                self.operation = (
-                    lambda: self.all_monkeys[param1]() / self.all_monkeys[param2]()
+                self.operation = lambda: (
+                    self.all_monkeys[param1]() / self.all_monkeys[param2]()
                 )
             else:
                 print("why are you here")
