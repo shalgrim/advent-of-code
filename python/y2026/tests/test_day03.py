@@ -15,6 +15,8 @@ def data_file():
 
 @pytest.mark.parametrize(
     "example_num, expected_output",
+    # TO LEARN: These examples ride out so far to the right with the tooling inserting what each thing is
+    # how do I get it to break or reduce the tooling noise?
     [(1, 1), (2, 1), (3, 1), (4, 1), (5, 2), (6, 2), (7, 2), (8, 2), (9, 5), (10, 30)],
 )
 def test_part1_examples(example_num, expected_output):

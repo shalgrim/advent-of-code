@@ -1,47 +1,32 @@
 import itertools
 from collections import defaultdict
+from typing import NamedTuple
 
 from coding_puzzle_tools import read_input_lines, Point
+
 
 from y2026.day03_1 import get_tree_points
 
 
-class Vector:
-    def __init__(self, dx: int, dy: int):
-        self.dx = dx
-        self.dy = dy
+class Vector(NamedTuple):
+    dx: int
+    dy: int
 
     @staticmethod
     def from_points(point1: Point, point2: Point):
         return Vector(point2.x - point1.x, point2.y - point1.y)
 
-    def __hash__(self):
-        return hash((self.dx, self.dy))
-
-    # To learn: How to fix F821 here
     def rotate_cw(self) -> Vector:
         return Vector(-self.dy, self.dx)
 
-    # To learn: How to fix F821 here
     def rotate_ccw(self) -> Vector:
         return Vector(self.dy, -self.dx)
-
-    # TO LEARN: Why yellow squiggle
-    def __eq__(self, other):
-        # TO LEARN: Could I make easier by implementing unpacking?
-        # Should I make Vectors namedtuples? But they have other functionality
-        if isinstance(other, Vector):
-            # TO LEARN: Do I need parens?
-            return (self.dx, self.dy) == (other.dx, other.dy)
-        return self.dx, self.dy == other[0], other[1]
 
 
 def main(lines: list[str]) -> int:
     tree_points = get_tree_points(lines)
 
     # organize each pair of trees by vector
-    # TO LEARN: May want to create abstraction for vector
-    # TO LEARN: Why is tooling showing this as [Unknown, list]
     vectors = defaultdict(list)
     for point_pair in itertools.combinations(tree_points, 2):
         # sorting makes it so our vectors' dx will always be >=0
