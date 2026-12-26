@@ -7,7 +7,6 @@ from y2026.day03_1 import get_tree_points
 
 
 class Vector:
-    # This is wrong I need to create a from_points method or something
     def __init__(self, dx: int, dy: int):
         self.dx = dx
         self.dy = dy
@@ -19,9 +18,11 @@ class Vector:
     def __hash__(self):
         return hash((self.dx, self.dy))
 
+    # To learn: How to fix F821 here
     def rotate_cw(self) -> Vector:
         return Vector(-self.dy, self.dx)
 
+    # To learn: How to fix F821 here
     def rotate_ccw(self) -> Vector:
         return Vector(self.dy, -self.dx)
 
@@ -68,10 +69,8 @@ def main(lines: list[str]) -> int:
             # ]:
             #     print("here")
 
-            # Next: What am I doing here and how do I get these to be Vectors?
-            # It's basically creating a vector by pairing up the other points in the pair that
-            # don't contribute to the vector equality that got us here?
-            # if (pair2[0][0] - pair1[0][0], pair2[0][1] - pair1[0][1]) in [
+            # TO LEARN: Why won't the comment below this break and wrap?
+            # Pair up the "first" point from each pair to see if they equal one of the connecting legs in the square
             if (Vector.from_points(pair1[0], pair2[0])) in [
                 vector.rotate_ccw(),
                 vector.rotate_cw(),
