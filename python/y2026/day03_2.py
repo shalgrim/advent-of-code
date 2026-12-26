@@ -1,9 +1,7 @@
 import itertools
 from typing import NamedTuple
 
-from coding_puzzle_tools import read_input_lines, Point
-
-
+from coding_puzzle_tools import Point, read_input_lines
 from y2026.day03_1 import get_tree_points
 
 

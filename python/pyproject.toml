@@ -21,3 +21,4 @@ dev = [
 [tool.uv]
 sources.coding-puzzle-tools = { path = "../../coding-puzzle-tools", editable = true }
 package = false
+
