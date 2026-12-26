@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 from y2026.day03_1 import main
 from y2026.day03_2 import main as main2
+from y2026.day03_2 import main_old
 
 REPO_ROOT = Path(__file__).parents[3]
 DATA_DIR = REPO_ROOT / "data" / "2026"
@@ -46,3 +47,11 @@ def test_part2_examples(example_num: int, expected_output: int):
         main2((DATA_DIR / f"test03_{example_num:02}.txt").read_text().splitlines())
         == expected_output
     )
+
+
+## example 16 answer i think:
+# (0, 2), (1, 4), (2, 1), (3, 3)
+# (0, 2), (2, 0), (2, 4), (4, 2)
+# (1, 1), (1, 4), (4, 1), (4, 4)
+# (1, 2), (2, 0), (3, 3), (4, 1)
+# (2, 1), (3, 0), (3, 2), (4, 1)
