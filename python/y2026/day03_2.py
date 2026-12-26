@@ -6,6 +6,12 @@ from coding_puzzle_tools import read_input_lines, manhattan_distance
 from tqdm import tqdm
 
 
+# Idea to speed up:
+# Categorize every pair of points by vector
+# Group them by vector
+# For each vector, look at each pair of pairs
+# If the distance between like the first point in each vector is also the same distance as the vector then that's a square
+# But you have to be careful not to double-count that when you look at the "inverse" vector
 def main(lines: list[str]) -> int:
     tree_points = {
         (x, y)
