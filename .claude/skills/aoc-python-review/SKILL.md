@@ -21,7 +21,7 @@ Feedback on Scott's Advent of Code solutions in `python/`. Scott uses it to lear
 
 ## TO LEARN markers
 
-Scott leaves `# TO LEARN: <question>` comments in solutions and tests where he wants to learn something. Address these before other pieces:
+Scott leaves `# TO LEARN: <question>` comments in solutions and tests where he wants to learn something. Addressing them doesn't have to come first. Pick them up in the normal order of pieces, or when he asks about one:
 
 - **Nudge, don't solve.** Point to the module, function, or idea to look up, and ask what he'd try.
 - **No snippet** unless he asks for one or has already tried it.

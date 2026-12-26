@@ -13,7 +13,7 @@ class Vector(NamedTuple):
     dy: int
 
     @staticmethod
-    def from_points(point1: Point, point2: Point):
+    def from_points(point1: Point, point2: Point) -> Vector:
         return Vector(point2.x - point1.x, point2.y - point1.y)
 
     def rotate_cw(self) -> Vector:
@@ -34,32 +34,27 @@ def main(lines: list[str]) -> int:
         vector = Vector.from_points(p0, p1)
         vectors[vector].append((p0, p1))
 
-    # TO LEARN: I use this to dedup but there's probably a smarter way to count once
+    # TO LEARN: I use this to dedup but there's probably a smarter way to count
+    # once
     squares = set()
 
-    for vector, pairs in vectors.items():
+    for vector, edges in vectors.items():
         # TO LEARN: There's got to be a smarter way to do this
         # especially since I know I'll never have a negative x for my vectors
-        for pair1, pair2 in itertools.combinations(pairs, 2):
-            # TO LEARN: abstract this
-            sorted_candidate = tuple(sorted([pair1[0], pair1[1], pair2[0], pair2[1]]))
+        for edge_a, edge_b in itertools.combinations(edges, 2):
+            point_a1, point_a2 = edge_a
+            point_b1, point_b2 = edge_b
 
-            # debugging block for example 16
-            # if sorted_candidate in [
-            #     ((0, 2), (1, 4), (2, 1), (3, 3)),
-            #     ((0, 2), (2, 0), (2, 4), (4, 2)),
-            #     ((1, 1), (1, 4), (4, 1), (4, 4)),
-            #     ((1, 2), (2, 0), (3, 3), (4, 1)),
-            #     ((2, 1), (3, 0), (3, 2), (4, 1)),
-            # ]:
-            #     print("here")
-
-            # TO LEARN: Why won't the comment below this break and wrap?
-            # Pair up the "first" point from each pair to see if they equal one of the connecting legs in the square
-            if (Vector.from_points(pair1[0], pair2[0])) in [
+            # Pair up the "first" point from each pair to see if they equal one
+            # of the connecting legs in the square
+            if Vector.from_points(point_a1, point_b1) in [
                 vector.rotate_ccw(),
                 vector.rotate_cw(),
             ]:
+                # TO LEARN: abstract this
+                sorted_candidate = tuple(
+                    sorted([point_a1, point_a2, point_b1, point_b2])
+                )
                 squares.add(sorted_candidate)
     return len(squares)
 
