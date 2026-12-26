@@ -18,7 +18,7 @@ def run_instruction(instruction: str, existing: str) -> str:
     return instruction[1:-1] if existing == "0" else existing + instruction[1:-1]
 
 
-def run_program(instructions: tuple[str]) -> int:
+def run_program(instructions: tuple[str, ...]) -> int:
     output = "0"
     for instruction in instructions:
         output = run_instruction(instruction, output)
