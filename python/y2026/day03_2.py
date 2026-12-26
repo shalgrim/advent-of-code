@@ -34,10 +34,7 @@ def main(lines: list[str]) -> int:
         vector = Vector.from_points(p0, p1)
         vectors[vector].append((p0, p1))
 
-    # TO LEARN: I use this to dedup but there's probably a smarter way to count
-    # once
-    squares = set()
-
+    answer = 0
     for vector, edges in vectors.items():
         cw = vector.rotate_cw()
         ccw = vector.rotate_ccw()
@@ -46,10 +43,11 @@ def main(lines: list[str]) -> int:
             for rotated in [cw, ccw]:
                 new_start = Point(end[0] + rotated.dx, end[1] + rotated.dy)
                 new_end = Point(new_start[0] - vector.dx, new_start[1] - vector.dy)
-                if (new_start, new_end) in edges or (new_end, new_start) in edges:
-                    sorted_candidate = tuple(sorted([start, end, new_start, new_end]))
-                    squares.add(sorted_candidate)
-    return len(squares)
+                new_edge = tuple(sorted([new_start, new_end]))
+                if new_edge in edges:
+                    answer += 1
+
+    return answer // 4
 
 
 if __name__ == "__main__":
