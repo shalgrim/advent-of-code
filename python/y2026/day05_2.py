@@ -1,5 +1,3 @@
-import itertools
-from copy import copy
 from functools import cache
 
 from coding_puzzle_tools import read_input_text

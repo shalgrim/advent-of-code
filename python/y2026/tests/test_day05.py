@@ -25,4 +25,4 @@ def test_part1(data_file_test, data_file):
 
 def test_part2(data_file_test, data_file):
     assert main2(data_file_test) == 35332647
-    # assert main2(data_file) == 1759
+    assert main2(data_file) == 40426197
