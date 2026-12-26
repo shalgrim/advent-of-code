@@ -43,8 +43,7 @@ def main(lines: list[str]) -> int:
             for rotated in [cw, ccw]:
                 new_start = Point(end[0] + rotated.dx, end[1] + rotated.dy)
                 new_end = Point(new_start[0] - vector.dx, new_start[1] - vector.dy)
-                new_edge = tuple(sorted([new_start, new_end]))
-                if new_edge in edges:
+                if new_start in tree_points and new_end in tree_points:
                     answer += 1
 
     return answer // 4
