@@ -1,5 +1,4 @@
 import itertools
-from collections import defaultdict
 from typing import NamedTuple
 
 from coding_puzzle_tools import read_input_lines, Point
@@ -26,27 +25,17 @@ class Vector(NamedTuple):
 def main(lines: list[str]) -> int:
     tree_points = get_tree_points(lines)
 
-    # organize each pair of trees by vector
-    vectors: dict[Vector, list[tuple[Point, Point]]] = defaultdict(list)
-    for point_pair in itertools.combinations(tree_points, 2):
-        # sorting makes it so these original vectors' dx will always be >=0
-        p0, p1 = sorted(point_pair)
-        vector = Vector.from_points(p0, p1)
-        vectors[vector].append((p0, p1))
-
     answer = 0
-    for vector, edges in vectors.items():
-        cw = vector.rotate_cw()
-        ccw = vector.rotate_ccw()
-        for edge in edges:
-            start, end = edge
-            for rotated in [cw, ccw]:
-                new_start = Point(end[0] + rotated.dx, end[1] + rotated.dy)
-                new_end = Point(new_start[0] - vector.dx, new_start[1] - vector.dy)
-                if new_start in tree_points and new_end in tree_points:
-                    answer += 1
+    for start, end in itertools.combinations(sorted(tree_points), 2):
+        vector = Vector.from_points(start, end)
+        rotated = vector.rotate_cw()
 
-    return answer // 4
+        new_start = Point(end.x + rotated.dx, end.y + rotated.dy)
+        new_end = Point(start.x + rotated.dx, start.y + rotated.dy)
+        if new_start in tree_points and new_end in tree_points:
+            answer += 1
+
+    return answer // 2
 
 
 if __name__ == "__main__":
