@@ -15,8 +15,9 @@ def calc_shortest_instruction_sequence(line: str) -> int:
         return 1
     for n in range(num_unique_chars, len(line)):
         slices = [line[i * n : (i + 1) * n] for i in range(math.ceil(len(line) / n))]
+        slice_size = len(slices[0])
         sets = []
-        for i in range(len(slices[0])):
+        for i in range(slice_size):
             sets.append({slice[i] for slice in slices if len(slice) > i})
         if all(is_good_set(s) for s in sets):
             return n
