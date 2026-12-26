@@ -10,14 +10,15 @@ def main(lines: list[str]) -> int:
     answer = 0
     for start, end in itertools.combinations(sorted(tree_points), 2):
         vector = Vector.from_points(start, end)
+        if vector.dy > 0:  # To get each square exactly once
+            continue
         rotated = vector.rotate_cw()
-
         new_start = end + rotated
         new_end = start + rotated
         if new_start in tree_points and new_end in tree_points:
             answer += 1
 
-    return answer // 2
+    return answer
 
 
 if __name__ == "__main__":
