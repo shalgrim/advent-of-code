@@ -1,6 +1,6 @@
 import itertools
 
-from coding_puzzle_tools import read_input_lines, Point
+from coding_puzzle_tools import Point, read_input_lines
 
 
 def main(lines) -> int:
