@@ -35,23 +35,18 @@ def run_program_recursive(instructions: tuple[str, ...], existing="0") -> int:
 
 def main(text: str) -> int:
     instructions = text.split()
-    old_results = {}
-    results = {0}
-    num_presses = 0
-    while results != old_results:
-        old_results = copy(results)
-        num_presses += 1
-        results.update(
-            {
-                run_program_recursive(combo)
-                for combo in itertools.product(instructions, repeat=num_presses)
-            }
-        )
-        print(len(results))
-        print(num_presses)
-        print(f"{sum(results):,}")
+    seen = {"0"}
+    frontier = {"0"}
 
-    return sum(results)
+    while frontier:
+        found = set()
+        for frontier_value in frontier:
+            for instruction in instructions:
+                found.add(run_instruction(instruction, frontier_value))
+        seen |= frontier
+        frontier = found - seen
+
+    return sum([int(s) for s in seen])
 
 
 if __name__ == "__main__":
