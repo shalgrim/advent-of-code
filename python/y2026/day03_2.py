@@ -1,7 +1,9 @@
 import itertools
+import math
 from collections import Counter
 
 from coding_puzzle_tools import read_input_lines, manhattan_distance
+from tqdm import tqdm
 
 
 def main(lines: list[str]) -> int:
@@ -13,7 +15,10 @@ def main(lines: list[str]) -> int:
     }
 
     squares = set()
-    for candidate in itertools.combinations(tree_points, 4):
+    expected_length = math.comb(len(tree_points), 4)
+    for candidate in tqdm(
+        itertools.combinations(tree_points, 4), total=expected_length
+    ):
         sorted_candidate = tuple(sorted(candidate))
         distances = [
             manhattan_distance(p1, p2)
