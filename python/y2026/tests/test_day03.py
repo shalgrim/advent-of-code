@@ -48,6 +48,6 @@ def test_part2_examples(example_num: int, expected_output: int):
     )
 
 
-@pytest.mark.skip(reason="takes several seconds")
+@pytest.mark.skip(reason="takes 25 seconds")
 def test_part2(data_file):
     assert main2(data_file) == 1880
